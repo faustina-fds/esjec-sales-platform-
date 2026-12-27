@@ -77,11 +77,25 @@ export function AIChatDrawer({
     setInput('');
     setIsTyping(true);
 
-    setTimeout(() => {
-      const reply = generateAIResponse(trimmed);
-      setMessages((prev) => [...prev, reply]);
-      setIsTyping(false);
-    }, 420);
+    // Real AI answer from the server; the built-in answer is used if it fails
+    const backup = generateAIResponse(trimmed);
+    const history = messages.slice(-6).map((m) => ({ sender: m.sender, text: m.text }));
+    fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: trimmed, history }),
+    })
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then((data): ChatMessage =>
+        data.text
+          ? { ...backup, text: data.text, card: undefined, timestamp: `${backup.timestamp} · AI` }
+          : backup
+      )
+      .catch(() => backup)
+      .then((reply) => {
+        setMessages((prev) => [...prev, reply]);
+        setIsTyping(false);
+      });
   };
 
   useEffect(() => {
