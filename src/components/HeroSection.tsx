@@ -165,23 +165,14 @@ export function HeroSection({ onOpenAI }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Minimal Telemetry Strip */}
-        <div className="mt-12 pt-8 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-          {[
-            { value: '14.5 kW', label: 'Peak Electric Output' },
-            { value: '62 Nm', label: 'Instant Max Torque (Agri)' },
-            { value: '110 km', label: 'Max Range per Charge' },
-            { value: 'AIR 12', label: 'eBAJA 2024 · 145 Teams' },
-          ].map((stat) => (
-            <div key={stat.label}>
-              <div className="font-condensed font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-none tracking-tight">
-                {stat.value}
-              </div>
-              <div className="mt-1.5 font-mono-spec text-[11px] uppercase tracking-[0.14em] text-zinc-400">
-                {stat.label}
-              </div>
-            </div>
-          ))}
+        {/* Achievement Strip */}
+        <div className="mt-12 pt-8 border-t border-white/15">
+          <div className="font-condensed font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-none tracking-tight">
+            AIR 12
+          </div>
+          <div className="mt-1.5 font-mono-spec text-[11px] uppercase tracking-[0.14em] text-zinc-400">
+            Beetle 5.0 · eBAJA 2024 · 145 Teams
+          </div>
         </div>
       </div>
     </section>
