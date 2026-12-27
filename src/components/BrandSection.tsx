@@ -66,7 +66,7 @@ export function BrandSection() {
                 </div>
                 <h3 className="mt-3 font-display font-bold text-lg text-white">Our Mission</h3>
                 <p className="mt-1.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                  Combine championship-validated EV hardware with intelligent AI-driven customer support for racers, trail riders, and estates.
+                  Combine championship-validated EV hardware with intelligent AI-driven customer support for racers, trail riders, and rescue teams.
                 </p>
               </div>
             </div>

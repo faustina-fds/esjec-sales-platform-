@@ -24,7 +24,7 @@ export const QUICK_PROMPTS = [
   'Compare all 3 electric ATV trims',
   'What is the pricing & running cost vs petrol?',
   'Vehicle won’t power on — troubleshoot',
-  'Best ATV for coffee & arecanut estates?',
+  'Which ATV suits rescue work?',
   'Show battery life & charging schedule',
   'Tell me about ESJEC Racing achievements',
 ];
@@ -71,13 +71,11 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       id,
       sender: 'ai',
       timestamp,
-      text: `Here is the indicative ex-workshop pricing (Mangaluru) for our three electric ATV configurations. Because there is **zero petrol consumption** and far fewer moving parts, typical owners cut per-kilometer operating costs by **~70%** compared to a 400cc petrol ATV.`,
+      text: `Pricing is available on request. Here are indicative running-cost estimates compared to a 400cc petrol ATV.`,
       card: {
         type: 'pricing',
-        title: 'Indicative Lineup Pricing & Cost Comparison',
+        title: 'Running Cost Comparison',
         items: [
-          { label: 'Beetle X Trail (Recreation)', value: '₹5.40 Lakh*' },
-          { label: 'Beetle Terra Agri (Utility)', value: '₹5.95 Lakh*' },
           { label: 'Electricity Cost (₹8/kWh)', value: '~₹0.55 / km' },
           { label: 'Comparable Petrol ATV', value: '~₹4.20 / km' },
           { label: 'Fleet Annual Savings (8,000 km)', value: '~₹29,000+ / unit' },
@@ -202,6 +200,10 @@ export function generateAIResponse(rawInput: string): ChatMessage {
 
   // 5. Agriculture / estate / plantation
   if (
+    q.includes('rhyno') ||
+    q.includes('rescue') ||
+    q.includes('police') ||
+    q.includes('military') ||
     q.includes('agri') ||
     q.includes('farm') ||
     q.includes('estate') ||
@@ -216,16 +218,14 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       id,
       sender: 'ai',
       timestamp,
-      text: `For plantations and rural utility work, I recommend the **${agri.name}** (${agri.priceDisplay}). It’s tuned for wet Western Ghats laterite slopes with **62 Nm instant torque**, **320 mm ground clearance**, and zero exhaust near crops.`,
+      text: `The **Beetle Rhyno** is the heavy-duty edition, proposed for military, police, firefighting and rescue operations, with High-Speed and High-Torque modes.`,
       card: {
         type: 'specs',
-        title: 'Beetle Terra Agri Highlights',
+        title: 'Beetle Rhyno (Proposed)',
         items: [
-          { label: 'Torque / Climb', value: `${agri.torque} · ${agri.gradeability}` },
-          { label: 'Payload + Tow', value: agri.payload },
-          { label: 'Range / Pack', value: `${agri.range} · ${agri.battery}` },
-          { label: 'Field Power Export', value: 'Optional 1.2 kW 230V AC outlet' },
-          { label: 'Ingress Rating', value: agri.protection },
+          { label: 'Max Speed', value: agri.topSpeed },
+          { label: 'Torque', value: agri.torque },
+          { label: 'Transmission', value: agri.drivetrain },
         ],
       },
       followUps: [
@@ -235,14 +235,15 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       ],
       escalateSuggested: {
         team: 'Sales, Fleet & Demo Inquiry',
-        subject: 'Agricultural estate demo — Beetle Terra Agri',
-        description: `Interested in Beetle Terra Agri for plantation use: "${rawInput}".`,
+        subject: 'Demo request: Beetle Rhyno',
+        description: `Interested in Beetle Rhyno: "${rawInput}".`,
       },
     };
   }
 
   // 6. Recreation / resort / dunes / coastal
   if (
+    q.includes('stag') ||
     q.includes('resort') ||
     q.includes('recreation') ||
     q.includes('dune') ||
@@ -257,16 +258,14 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       id,
       sender: 'ai',
       timestamp,
-      text: `The **${rec.name}** (${rec.priceDisplay}) is purpose-built for adventure parks, coastal trails, and eco-resorts. Its **<62 dB electric drive** keeps wildlife and guests happy while marine-grade coatings handle salty humid air.`,
+      text: `The **Beetle Stag** is the recreational edition for adventure parks and resorts: lightweight, with a CVT and beginner-friendly controls.`,
       card: {
         type: 'specs',
-        title: 'Beetle X Trail Specs',
+        title: 'Beetle Stag (Proposed)',
         items: [
-          { label: 'Range per Charge', value: rec.range },
-          { label: 'Top Speed', value: `${rec.topSpeed} (Eco limiter ready)` },
-          { label: 'Drive Modes', value: 'Eco Tour / Trail Sport / Descent' },
-          { label: 'Weather Sealing', value: rec.protection },
-          { label: 'Battery Swap', value: 'Quick-latch modular pack' },
+          { label: 'Max Speed', value: rec.topSpeed },
+          { label: 'Torque', value: rec.torque },
+          { label: 'Transmission', value: rec.drivetrain },
         ],
       },
       followUps: [
@@ -275,7 +274,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       ],
       escalateSuggested: {
         team: 'Sales, Fleet & Demo Inquiry',
-        subject: 'Resort fleet inquiry — Beetle X Trail',
+        subject: 'Fleet inquiry: Beetle Stag',
         description: `Customer inquired about recreational fleet suitability: "${rawInput}".`,
       },
     };
@@ -303,7 +302,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
         title: 'Battery & Charging Architecture',
         items: [
           { label: 'Chemistry', value: 'LiFePO4 (zero thermal runaway profile)' },
-          { label: 'Pack Capacities', value: '5.8 kWh / 7.8 kWh / 8.6 kWh (72V)' },
+          { label: 'Pack Capacities', value: '5.8 kWh (72V, Beetle 8.0); Stag and Rhyno to be confirmed' },
           { label: 'Charge Time', value: '2.5 – 3.5 hrs (15A AC)' },
           { label: 'Cycle Life', value: '2,500 – 3,000+ cycles (80% SoH)' },
           { label: 'Water Sealing', value: 'IP67 Dust & Immersion rated' },
@@ -372,14 +371,12 @@ export function generateAIResponse(rawInput: string): ChatMessage {
         title: 'Lineup Quick Comparison',
         items: [
           { label: 'Beetle 8.0 Track', value: '72 Nm · 870 Nm at wheel · 60 km · 5.8 kWh' },
-          { label: 'Beetle X Trail', value: '12.0 kW · 42 Nm · 95 km · 55 km/h · ₹5.40L' },
-          { label: 'Beetle Terra Agri', value: '11.5 kW · 62 Nm · 110 km · 40 km/h · ₹5.95L' },
           { label: 'Roll Cage Safety', value: 'AISI 4130 Steel · >2.1 FoS' },
           { label: 'Dashboard Telemetry', value: 'Live SoC, Cell Temp, RPM & Fault Codes' },
         ],
       },
       followUps: [
-        'Best ATV for coffee & arecanut estates?',
+        'Which ATV suits rescue work?',
         'What is the pricing & running cost vs petrol?',
         'Tell me about ESJEC Racing achievements',
       ],
@@ -462,7 +459,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       'Compare all 3 electric ATV trims',
       'What is the pricing & running cost vs petrol?',
       'Vehicle won’t power on — troubleshoot',
-      'Best ATV for coffee & arecanut estates?',
+      'Which ATV suits rescue work?',
     ],
     escalateSuggested: {
       team: 'General Warranty & Support',

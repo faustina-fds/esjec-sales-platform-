@@ -57,7 +57,7 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
             </h2>
           </div>
           <p className="max-w-md text-sm sm:text-base text-[#525B68] leading-relaxed">
-            One battle-tested AISI 4130 chromoly chassis tailored into three configurations—competition track, silent trail adventure, and heavy-duty estate utility.
+            Three electric ATVs: the Beetle 8.0 Track, the Stag for recreation and the Rhyno for heavy-duty work.
           </p>
         </div>
 
@@ -126,12 +126,10 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
                         { label: 'Ground Clearance', val: selectedTrim.groundClearance },
                       ]
                     : [
-                        { label: 'Peak Power', val: selectedTrim.peakPower },
-                        { label: 'Max Torque', val: selectedTrim.torque },
-                        { label: 'Range / Charge', val: selectedTrim.range },
-                        { label: 'Top Speed', val: selectedTrim.topSpeed },
-                        { label: 'Battery Pack', val: selectedTrim.battery },
-                        { label: 'Ground Clearance', val: selectedTrim.groundClearance },
+                        { label: 'Max Speed (proposed)', val: selectedTrim.topSpeed },
+                        { label: 'Torque (proposed)', val: selectedTrim.torque },
+                        { label: 'Transmission', val: selectedTrim.drivetrain },
+                        { label: 'Edition', val: selectedTrim.badge },
                       ]
                   ).map((item) => (
                     <div
@@ -290,7 +288,7 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
         {/* Core USPs Row */}
         <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
-            { icon: Leaf, title: 'Zero Tailpipe Emissions', desc: 'Clean electric drive safe for organic estates, eco-resorts, and indoor staging.' },
+            { icon: Leaf, title: 'Zero Tailpipe Emissions', desc: 'Clean electric drive suited to eco-resorts, adventure parks, and indoor staging.' },
             { icon: Zap, title: 'Instant 100% Torque', desc: 'Peak low-RPM force from standstill climbs wet 42° slopes without clutch slip.' },
             { icon: Wrench, title: '60% Less Maintenance', desc: 'No oil changes, spark plugs, carburetors, or exhaust systems to service.' },
             { icon: ShieldCheck, title: 'IP67 Monsoon Sealed', desc: 'Engineered in coastal Mangaluru for heavy rain, mud, and water crossings.' },
@@ -345,8 +343,8 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
                   <tr className="bg-[#F4F5F7] text-[11px] font-mono-spec uppercase tracking-wider text-[#525B68]">
                     <th className="py-3.5 px-6 font-semibold">Parameter</th>
                     <th className="py-3.5 px-4 font-semibold">Track</th>
-                    <th className="py-3.5 px-4 font-semibold">X Trail</th>
-                    <th className="py-3.5 px-4 font-semibold">Terra Agri</th>
+                    <th className="py-3.5 px-4 font-semibold">Stag</th>
+                    <th className="py-3.5 px-4 font-semibold">Rhyno</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-zinc-200/80 text-sm">

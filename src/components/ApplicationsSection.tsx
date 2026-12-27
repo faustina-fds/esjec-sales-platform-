@@ -20,7 +20,7 @@ export function ApplicationsSection({ onOpenAI, onRequestQuote }: ApplicationsSe
               02 · Real-World Applications
             </span>
             <h2 className="mt-3 font-display font-bold text-3xl sm:text-5xl tracking-tight leading-[1.06]">
-              From endurance pits to coffee estates.
+              From endurance pits to rescue work.
             </h2>
           </div>
 
