@@ -303,7 +303,7 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
                   Technical Specifications Matrix
                 </h3>
                 <p className="text-xs text-[#525B68] mt-1">
-                  *Indicative production specifications based on Beetle 8.0 architecture.
+                  *Proposed specifications for Beetle 8.0.
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5">
