@@ -73,10 +73,10 @@ export function BrandSection() {
           </div>
 
           <div className="lg:col-span-6 relative">
-            <div className="rounded-3xl overflow-hidden border border-white/12 bg-[#07090C] aspect-[16/10]">
+            <div className="rounded-3xl overflow-hidden border border-white/12 bg-[#07090C] aspect-square">
               <img
-                src="/images/workshop-lab.jpg"
-                alt="ESJEC Racing electric ATV engineering workshop"
+                src="/images/team-workshop.jpg"
+                alt="Team eSJEC Racing members building a buggy frame in the workshop"
                 className="w-full h-full object-cover object-center"
               />
             </div>

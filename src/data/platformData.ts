@@ -660,7 +660,7 @@ export const DEV_UPDATES: DevUpdate[] = [
     title: 'Beetle 8.0 Solid-Bus BMS & Thermal Fin Revamp enters track testing',
     excerpt:
       'Redesigned CNC aluminum cooling channels cut peak cell delta temperature by 7.4°C during sustained uphill endurance runs.',
-    image: '/images/workshop-lab.jpg',
+    image: '/images/team-workshop.jpg',
     readTime: '3 min read',
     body: [
       'During prolonged hill-climb cycles in coastal Karnataka humidity, passive heat soak inside sealed IP67 enclosures can trigger early BMS current limiting. Our powertrain sub-team re-engineered the internal thermal interface pads and added directionally milled aluminum cooling ribs.',
