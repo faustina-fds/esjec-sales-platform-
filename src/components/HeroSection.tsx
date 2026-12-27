@@ -54,23 +54,12 @@ export function HeroSection({ onOpenAI }: HeroSectionProps) {
             className="w-full h-full object-cover object-center opacity-80"
           />
         ) : (
-          <>
-            {/* Atmospheric blurred backdrop so portrait shot fills widescreen cleanly */}
-            <img
-              src="/images/hero-beetle.jpg"
-              alt=""
-              aria-hidden="true"
-              className="w-full h-full object-cover object-center scale-110 blur-2xl opacity-35"
-            />
-            {/* Crisp uncropped Beetle 4.0 E98 hero shot anchored right */}
-            <div className="absolute inset-0 flex items-center justify-center lg:justify-end lg:pr-[4%] pt-16 pb-20 lg:py-16">
-              <img
-                src="/images/hero-beetle.jpg"
-                alt="Team eSJEC Racing Beetle 4.0 E98 electric ATV in off-road action"
-                className="h-full max-h-[82svh] w-auto max-w-[94%] lg:max-w-[52%] object-contain rounded-2xl shadow-2xl opacity-95"
-              />
-            </div>
-          </>
+          /* Full-bleed Beetle 4.0 E98 shot covering the whole hero */
+          <img
+            src="/images/hero-beetle.jpg"
+            alt="Team eSJEC Racing Beetle 4.0 E98 electric ATV in off-road action"
+            className="w-full h-full object-cover object-[center_45%] opacity-90"
+          />
         )}
 
         {/* Cinematic dark gradients for crisp typography legibility */}
@@ -79,7 +68,7 @@ export function HeroSection({ onOpenAI }: HeroSectionProps) {
           className={`absolute inset-0 pointer-events-none ${
             showVideo
               ? 'bg-gradient-to-r from-[#07090C]/88 via-[#07090C]/35 to-transparent'
-              : 'bg-gradient-to-r from-[#07090C]/95 via-[#07090C]/70 lg:via-[#07090C]/45 to-transparent'
+              : 'bg-gradient-to-r from-[#07090C]/85 via-[#07090C]/45 to-transparent'
           }`}
         />
       </div>
