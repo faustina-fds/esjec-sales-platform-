@@ -387,6 +387,8 @@ export function generateAIResponse(rawInput: string): ChatMessage {
         title: 'Lineup Quick Comparison',
         items: [
           { label: 'Beetle 8.0', value: '70 Nm · 870 Nm at wheel · 60 km · 5.8 kWh' },
+          { label: 'STAG', value: ATV_TRIMS[1].torque + ' · ' + ATV_TRIMS[1].topSpeed },
+          { label: 'RHYNO', value: ATV_TRIMS[2].torque + ' · ' + ATV_TRIMS[2].topSpeed },
           { label: 'Protection', value: 'Roll cage and harnesses (Beetle 8.0)' },
           { label: 'Dashboard Telemetry', value: 'Live SoC, Battery Temp, RPM & Fault Codes' },
         ],
