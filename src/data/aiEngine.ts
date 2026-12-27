@@ -370,7 +370,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
         type: 'specs',
         title: 'Lineup Quick Comparison',
         items: [
-          { label: 'Beetle 8.0 Track', value: '70 Nm · 870 Nm at wheel · 60 km · 5.8 kWh' },
+          { label: 'Beetle 8.0', value: '70 Nm · 870 Nm at wheel · 60 km · 5.8 kWh' },
           { label: 'Roll Cage Safety', value: 'AISI 4130 Steel · >2.1 FoS' },
           { label: 'Dashboard Telemetry', value: 'Live SoC, Battery Temp, RPM & Fault Codes' },
         ],

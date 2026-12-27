@@ -136,7 +136,7 @@ export const BRAND_INFO = {
 export const ATV_TRIMS: AtvTrim[] = [
   {
     id: 'track',
-    name: 'Beetle 8.0 Track',
+    name: 'Beetle 8.0',
     badge: 'New Model',
     subtitle: 'Competition-grade single-seat electric ATV engineered for endurance, acceleration, and rock-crawling torque.',
     priceInr: 485000,
@@ -240,7 +240,7 @@ export const ANATOMY_HOTSPOTS: AnatomyHotspot[] = [
       { label: 'Ground Clearance', value: '406 mm' },
       { label: 'Geometry', value: 'Unequal A-Arm' },
     ],
-    aiPrompt: 'Tell me about the suspension travel and off-road handling of Beetle 8.0 Track.',
+    aiPrompt: 'Tell me about the suspension travel and off-road handling of Beetle 8.0.',
   },
   {
     id: 'brakes',
@@ -397,7 +397,7 @@ export const APPLICATIONS: ApplicationCase[] = [
       'Balanced mid-rear weight bias improves airborne stability and corner exit speed.',
     ],
     recommendedTrim: 'track',
-    aiPrompt: 'How does Beetle 8.0 Track perform in off-road racing and endurance events?',
+    aiPrompt: 'How does Beetle 8.0 perform in off-road racing and endurance events?',
   },
   {
     id: 'recreation',

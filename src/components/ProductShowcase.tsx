@@ -57,7 +57,7 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
             </h2>
           </div>
           <p className="max-w-md text-sm sm:text-base text-[#525B68] leading-relaxed">
-            Three electric ATVs: the Beetle 8.0 Track, the Stag for recreation and the Rhyno for heavy-duty work.
+            Three electric ATVs: the Beetle 8.0, the Stag for recreation and the Rhyno for heavy-duty work.
           </p>
         </div>
 

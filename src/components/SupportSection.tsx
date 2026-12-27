@@ -52,7 +52,7 @@ export function SupportSection({ onOpenAI, prefill }: SupportSectionProps) {
   const [customerName, setCustomerName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [vehicleModel, setVehicleModel] = useState('Beetle 8.0 Track');
+  const [vehicleModel, setVehicleModel] = useState('Beetle 8.0');
   const [supportTeam, setSupportTeam] = useState(SUPPORT_TEAMS[0]);
   const [priority, setPriority] = useState<ServiceTicket['priority']>('Standard');
   const [subject, setSubject] = useState('');
@@ -379,7 +379,7 @@ export function SupportSection({ onOpenAI, prefill }: SupportSectionProps) {
                       onChange={(e) => setVehicleModel(e.target.value)}
                       className="w-full rounded-xl bg-[#07090C] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#C8FF2E]"
                     >
-                      <option value="Beetle 8.0 Track">Beetle 8.0 Track</option>
+                      <option value="Beetle 8.0">Beetle 8.0</option>
                       <option value="Beetle Stag">Beetle Stag</option>
                       <option value="Beetle Rhyno">Beetle Rhyno</option>
                       <option value="Custom Fleet / Demo">Custom Fleet / Demo</option>
