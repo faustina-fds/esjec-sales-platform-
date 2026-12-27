@@ -200,7 +200,7 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
           <div className="grid lg:grid-cols-12 gap-6 items-stretch">
             {/* Hotspot Image Canvas */}
             <div className="lg:col-span-8 relative rounded-3xl overflow-hidden bg-[#0D1116] border border-zinc-300/60 shadow-lg">
-              <div className="relative aspect-[16/9] w-full">
+              <div className="relative aspect-[3/2] w-full">
                 <img
                   src="/images/studio-anatomy.jpg"
                   alt="ESJEC Racing Beetle 8.0 electric ATV studio anatomy view"

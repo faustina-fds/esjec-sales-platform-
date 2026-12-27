@@ -231,8 +231,8 @@ export const ANATOMY_HOTSPOTS: AnatomyHotspot[] = [
     index: 1,
     title: 'Double-Wishbone Suspension',
     subsystem: 'Chassis & Ride Control',
-    x: 29.5,
-    y: 57,
+    x: 26.5,
+    y: 54,
     summary:
       'Independent unequal-length A-arm front geometry paired with nitrogen-charged coilover shocks and anti-roll tuning for composed cornering over rocks and ruts.',
     specs: [
@@ -247,8 +247,8 @@ export const ANATOMY_HOTSPOTS: AnatomyHotspot[] = [
     index: 2,
     title: 'Hydraulic Disc & Regen Brakes',
     subsystem: 'Safety & Deceleration',
-    x: 21.5,
-    y: 68,
+    x: 17,
+    y: 72,
     summary:
       'Cross-drilled ventilated rotors with twin-piston calipers work alongside proportional regenerative braking that recovers up to 14% kinetic energy on steep descents.',
     specs: [
@@ -263,8 +263,8 @@ export const ANATOMY_HOTSPOTS: AnatomyHotspot[] = [
     index: 3,
     title: 'AISI 4130 Chromoly Roll Cage',
     subsystem: 'Structural Safety',
-    x: 43,
-    y: 34,
+    x: 55.5,
+    y: 18,
     summary:
       'FEA-validated tubular spaceframe fabricated with precision TIG welding, delivering high torsional rigidity and multi-impact rollover protection compliant with SAE standards.',
     specs: [
@@ -279,8 +279,8 @@ export const ANATOMY_HOTSPOTS: AnatomyHotspot[] = [
     index: 4,
     title: 'Smart CAN-Bus Cockpit',
     subsystem: 'Driver Interface & AI Link',
-    x: 49.5,
-    y: 47,
+    x: 42.5,
+    y: 43,
     summary:
       'Weatherproof digital dash displays live State of Charge, cell temperature, motor RPM, torque curve, fault codes, and trip efficiency in real time.',
     specs: [
@@ -295,8 +295,8 @@ export const ANATOMY_HOTSPOTS: AnatomyHotspot[] = [
     index: 5,
     title: 'IP67 LiFePO4 Battery Pack',
     subsystem: 'High-Voltage Energy Storage',
-    x: 64.5,
-    y: 39,
+    x: 77.5,
+    y: 53,
     summary:
       'Thermally safe lithium iron phosphate chemistry housed inside a CNC-finned aluminum enclosure with active BMS cell balancing, thermal cutoff, and rapid swap mounts.',
     specs: [
@@ -312,7 +312,7 @@ export const ANATOMY_HOTSPOTS: AnatomyHotspot[] = [
     title: 'Mid-Drive PMSM Powertrain',
     subsystem: 'Propulsion & HV Bus',
     x: 68.5,
-    y: 62,
+    y: 67,
     summary:
       'Liquid-assisted/air-cooled Permanent Magnet Synchronous Motor delivers instant zero-RPM torque through a sealed reduction gearbox and double-insulated orange HV harness.',
     specs: [
