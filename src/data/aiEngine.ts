@@ -76,7 +76,6 @@ export function generateAIResponse(rawInput: string): ChatMessage {
         type: 'pricing',
         title: 'Indicative Lineup Pricing & Cost Comparison',
         items: [
-          { label: 'Beetle 8.0 Track (eBAJA)', value: '₹4.85 Lakh*' },
           { label: 'Beetle X Trail (Recreation)', value: '₹5.40 Lakh*' },
           { label: 'Beetle Terra Agri (Utility)', value: '₹5.95 Lakh*' },
           { label: 'Electricity Cost (₹8/kWh)', value: '~₹0.55 / km' },
@@ -304,7 +303,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
         title: 'Battery & Charging Architecture',
         items: [
           { label: 'Chemistry', value: 'LiFePO4 (zero thermal runaway profile)' },
-          { label: 'Pack Capacities', value: '6.2 kWh / 7.8 kWh / 8.6 kWh (72V)' },
+          { label: 'Pack Capacities', value: '5.8 kWh / 7.8 kWh / 8.6 kWh (72V)' },
           { label: 'Charge Time', value: '2.5 – 3.5 hrs (15A AC)' },
           { label: 'Cycle Life', value: '2,500 – 3,000+ cycles (80% SoH)' },
           { label: 'Water Sealing', value: 'IP67 Dust & Immersion rated' },
@@ -372,7 +371,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
         type: 'specs',
         title: 'Lineup Quick Comparison',
         items: [
-          { label: 'Beetle 8.0 Track', value: '14.5 kW · 48 Nm · 75 km · 62 km/h · ₹4.85L' },
+          { label: 'Beetle 8.0 Track', value: '72 Nm · 870 Nm at wheel · 60 km · 5.8 kWh' },
           { label: 'Beetle X Trail', value: '12.0 kW · 42 Nm · 95 km · 55 km/h · ₹5.40L' },
           { label: 'Beetle Terra Agri', value: '11.5 kW · 62 Nm · 110 km · 40 km/h · ₹5.95L' },
           { label: 'Roll Cage Safety', value: 'AISI 4130 Steel · >2.1 FoS' },

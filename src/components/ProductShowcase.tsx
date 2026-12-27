@@ -98,14 +98,6 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
                 </span>
               </div>
               <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <div className="font-mono-spec text-[11px] uppercase tracking-[0.18em] text-zinc-300">
-                    Indicative Ex-Workshop Price
-                  </div>
-                  <div className="font-condensed font-bold text-4xl sm:text-5xl text-white leading-none mt-1">
-                    {selectedTrim.priceDisplay}
-                  </div>
-                </div>
                 <span className="text-xs text-zinc-300 bg-black/50 backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-full">
                   Best for: {selectedTrim.bestFor}
                 </span>
@@ -124,14 +116,24 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
 
                 {/* Primary Spec Grid */}
                 <div className="mt-6 grid grid-cols-2 gap-3.5">
-                  {[
-                    { label: 'Peak Power', val: selectedTrim.peakPower },
-                    { label: 'Max Torque', val: selectedTrim.torque },
-                    { label: 'Range / Charge', val: selectedTrim.range },
-                    { label: 'Top Speed', val: selectedTrim.topSpeed },
-                    { label: 'Battery Pack', val: selectedTrim.battery },
-                    { label: 'Ground Clearance', val: selectedTrim.groundClearance },
-                  ].map((item) => (
+                  {(selectedTrim.id === 'track'
+                    ? [
+                        { label: 'Peak Motor Torque', val: selectedTrim.torque },
+                        { label: 'Torque at Wheel', val: '870 Nm' },
+                        { label: 'Range / Charge', val: selectedTrim.range },
+                        { label: 'Charging Time', val: selectedTrim.chargeTime },
+                        { label: 'Battery Pack', val: selectedTrim.battery },
+                        { label: 'Ground Clearance', val: selectedTrim.groundClearance },
+                      ]
+                    : [
+                        { label: 'Peak Power', val: selectedTrim.peakPower },
+                        { label: 'Max Torque', val: selectedTrim.torque },
+                        { label: 'Range / Charge', val: selectedTrim.range },
+                        { label: 'Top Speed', val: selectedTrim.topSpeed },
+                        { label: 'Battery Pack', val: selectedTrim.battery },
+                        { label: 'Ground Clearance', val: selectedTrim.groundClearance },
+                      ]
+                  ).map((item) => (
                     <div
                       key={item.label}
                       className="rounded-xl bg-[#F4F5F7] px-3.5 py-3 border border-zinc-200/70"
