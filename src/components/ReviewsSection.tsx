@@ -7,6 +7,30 @@ import {
 
 const STORAGE_KEY = 'esjec_racing_reviews_v2';
 
+const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}$/;
+
+const DOMAIN_TYPOS: Record<string, string> = {
+  'gmial.com': 'gmail.com',
+  'gmai.com': 'gmail.com',
+  'gmail.co': 'gmail.com',
+  'gmail.con': 'gmail.com',
+  'gamil.com': 'gmail.com',
+  'yaho.com': 'yahoo.com',
+  'yahoo.con': 'yahoo.com',
+  'hotmial.com': 'hotmail.com',
+  'outlok.com': 'outlook.com',
+};
+
+function checkEmail(value: string): string {
+  const email = value.trim();
+  if (!EMAIL_PATTERN.test(email) || email.includes('..')) {
+    return 'Please enter a valid email, for example name@gmail.com';
+  }
+  const domain = email.split('@')[1].toLowerCase();
+  if (DOMAIN_TYPOS[domain]) return `Did you mean @${DOMAIN_TYPOS[domain]}?`;
+  return '';
+}
+
 export function ReviewsSection() {
   const [reviews, setReviews] = useState<CustomerReview[]>(() => {
     try {
@@ -26,6 +50,8 @@ export function ReviewsSection() {
   // Feedback form fields
   const [author, setAuthor] = useState('');
   const [location, setLocation] = useState('');
+  const [email, setEmail] = useState('');
+  const [emailError, setEmailError] = useState('');
   const [rating, setRating] = useState(5);
   const [category, setCategory] = useState<CustomerReview['category']>('Performance');
   const [useCase, setUseCase] = useState<CustomerReview['useCase']>('Off-Road');
@@ -54,10 +80,14 @@ export function ReviewsSection() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!author.trim() || !comment.trim()) return;
+    const problem = checkEmail(email);
+    setEmailError(problem);
+    if (problem) return;
 
     const newRev: CustomerReview = {
       id: `rev-${Date.now()}`,
       author: author.trim(),
+      email: email.trim(),
       role: `${useCase} Community Member`,
       location: location.trim() || 'India',
       rating,
@@ -72,6 +102,7 @@ export function ReviewsSection() {
     setReviews((prev) => [newRev, ...prev]);
     setAuthor('');
     setLocation('');
+    setEmail('');
     setRating(5);
     setTitle('');
     setComment('');
@@ -271,6 +302,26 @@ export function ReviewsSection() {
                     className="w-full rounded-xl border border-zinc-300 bg-[#F9FAFB] px-3.5 py-2.5 text-sm text-[#0A0D12] focus:outline-none focus:border-[#0A0D12]"
                   />
                 </div>
+              </div>
+
+              <div>
+                <label htmlFor="rev-email" className="block text-xs font-semibold text-[#0A0D12] mb-1">
+                  Email *
+                </label>
+                <input
+                  id="rev-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setEmailError('');
+                  }}
+                  placeholder="e.g. name@gmail.com"
+                  className="w-full rounded-xl border border-zinc-300 bg-[#F9FAFB] px-3.5 py-2.5 text-sm text-[#0A0D12] focus:outline-none focus:border-[#0A0D12]"
+                />
+                {emailError && <p className="mt-1 text-xs text-red-600">{emailError}</p>}
+                <p className="mt-1 text-[11px] text-[#525B68]">Your email is not shown with your review.</p>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3">

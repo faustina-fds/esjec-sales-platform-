@@ -54,6 +54,7 @@ export interface ApplicationCase {
 }
 
 export interface CustomerReview {
+  email?: string;
   id: string;
   author: string;
   role: string;
