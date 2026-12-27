@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Star, MessageSquarePlus, CheckCircle2, TrendingUp, Filter } from 'lucide-react';
+import { Star, MessageSquarePlus, CheckCircle2, TrendingUp } from 'lucide-react';
 import {
   INITIAL_REVIEWS,
   IMPROVEMENT_PRIORITIES,
   type CustomerReview,
 } from '../data/platformData';
 
-const STORAGE_KEY = 'esjec_racing_reviews_v1';
+const STORAGE_KEY = 'esjec_racing_reviews_v2';
 
 export function ReviewsSection() {
   const [reviews, setReviews] = useState<CustomerReview[]>(() => {
@@ -22,7 +22,6 @@ export function ReviewsSection() {
     return INITIAL_REVIEWS;
   });
 
-  const [filterCat, setFilterCat] = useState<string>('All');
   const [submitted, setSubmitted] = useState(false);
 
   // Feedback form fields
@@ -64,8 +63,6 @@ export function ReviewsSection() {
     });
   }, [reviews]);
 
-  const visibleReviews =
-    filterCat === 'All' ? reviews : reviews.filter((r) => r.category === filterCat);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,7 +89,6 @@ export function ReviewsSection() {
     setTitle('');
     setComment('');
     setSubmitted(true);
-    setFilterCat('All');
     setTimeout(() => setSubmitted(false), 5000);
   };
 
@@ -117,6 +113,7 @@ export function ReviewsSection() {
         {/* Analytics Row */}
         <div className="mt-10 grid lg:grid-cols-12 gap-6">
           {/* Aggregate Rating */}
+          {reviews.length > 0 && (
           <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-zinc-200/90 shadow-xs">
             <div className="flex items-end gap-4">
               <div className="font-condensed font-bold text-6xl leading-none text-[#0A0D12]">
@@ -156,9 +153,10 @@ export function ReviewsSection() {
               ))}
             </div>
           </div>
+          )}
 
           {/* Voice of the Customer Engineering Insights */}
-          <div className="lg:col-span-7 bg-[#0A0D12] text-white rounded-3xl p-6 sm:p-8">
+          <div className={`${reviews.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'} bg-[#0A0D12] text-white rounded-3xl p-6 sm:p-8`}>
             <div className="flex items-center gap-2 text-[#C8FF2E]">
               <TrendingUp className="w-4 h-4" />
               <span className="font-mono-spec text-[11px] uppercase tracking-[0.18em]">
@@ -194,32 +192,10 @@ export function ReviewsSection() {
         {/* Reviews Grid + Feedback Form */}
         <div className="mt-12 grid lg:grid-cols-12 gap-8 items-start">
           {/* Review Feed */}
+          {reviews.length > 0 && (
           <div className="lg:col-span-7 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-1.5 text-xs font-mono-spec uppercase tracking-wider text-[#525B68]">
-                <Filter className="w-3.5 h-3.5" />
-                Filter feedback
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {['All', 'Performance', 'Reliability', 'Utility', 'Support'].map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setFilterCat(cat)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                      filterCat === cat
-                        ? 'bg-[#0A0D12] text-white'
-                        : 'bg-white text-[#525B68] border border-zinc-200 hover:border-[#0A0D12]'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-            </div>
-
             <div className="space-y-4">
-              {visibleReviews.map((rev) => (
+              {reviews.map((rev) => (
                 <article
                   key={rev.id}
                   className="bg-white rounded-2xl p-6 border border-zinc-200/90 shadow-xs"
@@ -264,16 +240,12 @@ export function ReviewsSection() {
                   </div>
                 </article>
               ))}
-              {visibleReviews.length === 0 && (
-                <div className="bg-white rounded-2xl p-8 border border-zinc-200 text-center text-sm text-[#525B68]">
-                  No reviews in this category yet. Share the first suggestion!
-                </div>
-              )}
             </div>
           </div>
+          )}
 
           {/* Interactive Feedback Form */}
-          <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-zinc-200/90 shadow-sm lg:sticky lg:top-24">
+          <div className={`${reviews.length > 0 ? 'lg:col-span-5' : 'lg:col-span-12'} bg-white rounded-3xl p-6 sm:p-8 border border-zinc-200/90 shadow-sm lg:sticky lg:top-24`}>
             <div className="flex items-center gap-2 text-[#0A0D12]">
               <MessageSquarePlus className="w-5 h-5" />
               <h3 className="font-display font-bold text-xl">Share Feedback or Review</h3>

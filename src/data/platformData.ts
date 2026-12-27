@@ -154,7 +154,7 @@ export const ATV_TRIMS: AtvTrim[] = [
     drivetrain: '2WD, rear-wheel drive',
     protection: 'IP67 Sealed HV Pack',
     bestFor: 'Collegiate racing, off-road arenas, extreme trail dynamics',
-    image: '/images/beetle-8.jpg',
+    image: '/images/app-offroad.jpg',
     highlights: [
       '870 Nm torque at the wheel, designed for rough terrain and slopes',
       '16 in (406 mm) ground clearance for uneven ground',
@@ -443,36 +443,7 @@ export const APPLICATIONS: ApplicationCase[] = [
   },
 ];
 
-export const INITIAL_REVIEWS: CustomerReview[] = [
-  {
-    id: 'rev-3',
-    author: 'Vikram Deshmukh',
-    role: 'SAE Alumni & Chassis Mentor',
-    location: 'Pune, MH',
-    rating: 5,
-    category: 'Reliability',
-    useCase: 'Off-Road',
-    title: 'Solid TIG craftsmanship and impressive suspension composure',
-    comment:
-      'Watched Team eSJEC Racing evolve from Beetle 4.0 and 5.0 prototypes to the Beetle 8.0 platform. The weight distribution and gas-charged coilovers soak up landings remarkably well. Would love to see a tool-less skid plate next.',
-    date: '2026-09-14',
-    verified: true,
-  },
-  {
-    id: 'rev-4',
-    author: 'Karthik Shetty',
-    role: 'Fleet & EV Enthusiast',
-    location: 'Mangaluru, KA',
-    rating: 4,
-    category: 'Support',
-    useCase: 'Recreation',
-    title: 'Fast diagnostic help through the AI assistant & team',
-    comment:
-      'Got clear step-by-step advice on checking the BMS interlock after a muddy weekend ride. Would appreciate a downloadable mobile maintenance logbook in the next platform release.',
-    date: '2026-08-22',
-    verified: true,
-  },
-];
+export const INITIAL_REVIEWS: CustomerReview[] = [];
 
 export const MAINTENANCE_TASKS: MaintenanceTask[] = [
   {
