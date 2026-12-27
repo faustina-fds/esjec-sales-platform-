@@ -154,7 +154,7 @@ export const ATV_TRIMS: AtvTrim[] = [
     drivetrain: '2WD, rear-wheel drive',
     protection: 'IP67 Sealed HV Pack',
     bestFor: 'Collegiate racing, off-road arenas, extreme trail dynamics',
-    image: '/images/app-offroad.jpg',
+    image: '/images/beetle-8.jpg',
     highlights: [
       '870 Nm torque at the wheel, designed for rough terrain and slopes',
       '16 in (406 mm) ground clearance for uneven ground',
