@@ -167,7 +167,7 @@ export const ATV_TRIMS: AtvTrim[] = [
   },
   {
     id: 'recreation',
-    name: 'Beetle Stag',
+    name: 'STAG',
     badge: 'Recreational Edition',
     subtitle: 'Lightweight, compact electric ATV with easy handling and beginner-friendly controls.',
     priceInr: 0,
@@ -196,7 +196,7 @@ export const ATV_TRIMS: AtvTrim[] = [
   },
   {
     id: 'agri',
-    name: 'Beetle Rhyno',
+    name: 'RHYNO',
     badge: 'Heavy-Duty Edition',
     subtitle: 'Reinforced electric ATV built for demanding off-road conditions.',
     priceInr: 0,
@@ -404,7 +404,7 @@ export const APPLICATIONS: ApplicationCase[] = [
     label: 'Recreational Trail',
     headline: 'Easy, electric off-road fun for resorts and adventure parks.',
     description:
-      'Beetle Stag is a lightweight, compact electric ATV with a CVT transmission and beginner-friendly controls, designed for recreational off-roading.',
+      'STAG is a lightweight, compact electric ATV with a CVT transmission and beginner-friendly controls, designed for recreational off-roading.',
     image: '/images/app-recreation.jpg',
     imageAlt: 'Electric off-road ATV carving a scenic coastal laterite trail at golden hour',
     metrics: [
@@ -418,14 +418,14 @@ export const APPLICATIONS: ApplicationCase[] = [
       'Electric drive with zero tailpipe emissions.',
     ],
     recommendedTrim: 'recreation',
-    aiPrompt: 'Is the Beetle Stag suitable for adventure parks and resorts?',
+    aiPrompt: 'Is the STAG suitable for adventure parks and resorts?',
   },
   {
     id: 'agriculture',
     label: 'Rescue & Defence',
     headline: 'Heavy-duty mobility for demanding off-road work.',
     description:
-      'Beetle Rhyno is a reinforced electric ATV with a two-mode transmission, proposed for military, police, firefighting and rescue operations.',
+      'RHYNO is a reinforced electric ATV with a two-mode transmission, proposed for military, police, firefighting and rescue operations.',
     image: '/images/app-agriculture.jpg',
     imageAlt: 'Electric off-road utility vehicle on a rough track',
     metrics: [
@@ -439,7 +439,7 @@ export const APPLICATIONS: ApplicationCase[] = [
       'Reinforced heavy-duty construction.',
     ],
     recommendedTrim: 'agri',
-    aiPrompt: 'Tell me about the Beetle Rhyno for rescue and defence use.',
+    aiPrompt: 'Tell me about the RHYNO for rescue and defence use.',
   },
 ];
 

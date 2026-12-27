@@ -218,10 +218,10 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       id,
       sender: 'ai',
       timestamp,
-      text: `The **Beetle Rhyno** is the heavy-duty edition, proposed for military, police, firefighting and rescue operations, with High-Speed and High-Torque modes.`,
+      text: `The **RHYNO** is the heavy-duty edition, proposed for military, police, firefighting and rescue operations, with High-Speed and High-Torque modes.`,
       card: {
         type: 'specs',
-        title: 'Beetle Rhyno (Proposed)',
+        title: 'RHYNO (Proposed)',
         items: [
           { label: 'Max Speed', value: agri.topSpeed },
           { label: 'Torque', value: agri.torque },
@@ -235,8 +235,8 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       ],
       escalateSuggested: {
         team: 'Sales, Fleet & Demo Inquiry',
-        subject: 'Demo request: Beetle Rhyno',
-        description: `Interested in Beetle Rhyno: "${rawInput}".`,
+        subject: 'Demo request: RHYNO',
+        description: `Interested in RHYNO: "${rawInput}".`,
       },
     };
   }
@@ -258,10 +258,10 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       id,
       sender: 'ai',
       timestamp,
-      text: `The **Beetle Stag** is the recreational edition for adventure parks and resorts: lightweight, with a CVT and beginner-friendly controls.`,
+      text: `The **STAG** is the recreational edition for adventure parks and resorts: lightweight, with a CVT and beginner-friendly controls.`,
       card: {
         type: 'specs',
-        title: 'Beetle Stag (Proposed)',
+        title: 'STAG (Proposed)',
         items: [
           { label: 'Max Speed', value: rec.topSpeed },
           { label: 'Torque', value: rec.torque },
@@ -274,7 +274,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       ],
       escalateSuggested: {
         team: 'Sales, Fleet & Demo Inquiry',
-        subject: 'Fleet inquiry: Beetle Stag',
+        subject: 'Fleet inquiry: STAG',
         description: `Customer inquired about recreational fleet suitability: "${rawInput}".`,
       },
     };
@@ -302,7 +302,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
         title: 'Battery & Charging Architecture',
         items: [
           { label: 'Chemistry', value: 'LiFePO4 (zero thermal runaway profile)' },
-          { label: 'Pack Capacities', value: '5.8 kWh (72V, Beetle 8.0); Stag and Rhyno to be confirmed' },
+          { label: 'Pack Capacities', value: '5.8 kWh (72V, Beetle 8.0); STAG and RHYNO to be confirmed' },
           { label: 'Charge Time', value: '2.5 – 3.5 hrs (15A AC)' },
           { label: 'Cycle Life', value: '2,500 – 3,000+ cycles (80% SoH)' },
           { label: 'Water Sealing', value: 'IP67 Dust & Immersion rated' },

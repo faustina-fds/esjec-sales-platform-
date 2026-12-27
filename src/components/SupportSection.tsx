@@ -380,8 +380,8 @@ export function SupportSection({ onOpenAI, prefill }: SupportSectionProps) {
                       className="w-full rounded-xl bg-[#07090C] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#C8FF2E]"
                     >
                       <option value="Beetle 8.0">Beetle 8.0</option>
-                      <option value="Beetle Stag">Beetle Stag</option>
-                      <option value="Beetle Rhyno">Beetle Rhyno</option>
+                      <option value="STAG">STAG</option>
+                      <option value="RHYNO">RHYNO</option>
                       <option value="Custom Fleet / Demo">Custom Fleet / Demo</option>
                     </select>
                   </div>
