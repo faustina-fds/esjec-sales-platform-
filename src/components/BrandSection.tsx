@@ -1,3 +1,4 @@
+import { checkEmail } from '../data/checkEmail';
 import { sendToTeam } from '../data/sendToTeam';
 import { useState } from 'react';
 import {
@@ -30,6 +31,11 @@ export function BrandSection() {
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newsEmail.trim()) return;
+    const emailProblem = checkEmail(newsEmail);
+    if (emailProblem) {
+      alert(emailProblem);
+      return;
+    }
     const ok = await sendToTeam('Website: new updates subscriber', { email: newsEmail.trim() });
     if (!ok) {
       alert(`We could not sign you up. Please email ${'team.esjecracing@sjec.ac.in'} directly.`);

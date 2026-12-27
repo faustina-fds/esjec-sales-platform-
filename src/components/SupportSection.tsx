@@ -1,3 +1,4 @@
+import { checkEmail } from '../data/checkEmail';
 import { sendToTeam, type SendStatus } from '../data/sendToTeam';
 import { useEffect, useState } from 'react';
 import {
@@ -88,6 +89,11 @@ export function SupportSection({ onOpenAI, prefill }: SupportSectionProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!customerName.trim() || !email.trim() || !description.trim()) return;
+    const emailProblem = checkEmail(email);
+    if (emailProblem) {
+      alert(emailProblem);
+      return;
+    }
 
     const ticketId = `ESJ-2026-${Math.floor(1000 + Math.random() * 8999)}`;
     const newTicket: ServiceTicket = {
