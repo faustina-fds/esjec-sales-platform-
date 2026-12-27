@@ -227,7 +227,7 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
                 })}
               </div>
               {/* Quick selector pills inside bottom of dark studio card */}
-              <div className="px-4 py-3 bg-[#090C10] border-t border-white/10 flex gap-2 overflow-x-auto no-scrollbar">
+              <div className="px-4 py-3 bg-[#090C10] border-t border-white/10 flex flex-wrap gap-2">
                 {ANATOMY_HOTSPOTS.map((spot) => {
                   const isActive = spot.id === activeHotspotId;
                   return (

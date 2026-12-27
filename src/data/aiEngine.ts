@@ -114,7 +114,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
         type: 'checklist',
         title: 'No-Power Quick Triage',
         items: [
-          { label: 'Step 1 · Kill Switches', value: 'Twist both cockpit & external red buttons fully out' },
+          { label: 'Step 1 · Kill Switches', value: 'Twist both external red buttons fully out' },
           { label: 'Step 2 · Charger Lockout', value: 'Ensure charging cable is disconnected & cap shut' },
           { label: 'Step 3 · 12V Aux Fuse', value: 'Inspect front relay box fuse for blown filament' },
           { label: 'Step 4 · BMS LED', value: 'Check pack window for blinking amber fault code' },
@@ -370,9 +370,9 @@ export function generateAIResponse(rawInput: string): ChatMessage {
         type: 'specs',
         title: 'Lineup Quick Comparison',
         items: [
-          { label: 'Beetle 8.0 Track', value: '72 Nm · 870 Nm at wheel · 60 km · 5.8 kWh' },
+          { label: 'Beetle 8.0 Track', value: '70 Nm · 870 Nm at wheel · 60 km · 5.8 kWh' },
           { label: 'Roll Cage Safety', value: 'AISI 4130 Steel · >2.1 FoS' },
-          { label: 'Dashboard Telemetry', value: 'Live SoC, Cell Temp, RPM & Fault Codes' },
+          { label: 'Dashboard Telemetry', value: 'Live SoC, Battery Temp, RPM & Fault Codes' },
         ],
       },
       followUps: [
