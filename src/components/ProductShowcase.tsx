@@ -276,7 +276,7 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
         <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
             { icon: Leaf, title: 'Zero Tailpipe Emissions', desc: 'Clean electric drive suited to eco-resorts, adventure parks, and indoor staging.' },
-            { icon: Zap, title: 'Instant 100% Torque', desc: 'Peak low-RPM force from standstill climbs wet 42° slopes without clutch slip.' },
+            { icon: Zap, title: 'Instant 100% Torque', desc: 'Electric motor torque is available from standstill.' },
             { icon: Wrench, title: '60% Less Maintenance', desc: 'No oil changes, spark plugs, carburetors, or exhaust systems to service.' },
             { icon: ShieldCheck, title: 'IP67 Monsoon Sealed', desc: 'Engineered in coastal Mangaluru for heavy rain, mud, and water crossings.' },
           ].map(({ icon: Icon, title, desc }) => (
