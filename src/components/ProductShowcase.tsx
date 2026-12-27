@@ -6,7 +6,6 @@ import {
   Zap,
   Leaf,
   Wrench,
-  Calculator,
   ArrowUpRight,
 } from 'lucide-react';
 import {
@@ -25,23 +24,11 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
   const [selectedTrimId, setSelectedTrimId] = useState<AtvTrim['id']>('track');
   const [activeHotspotId, setActiveHotspotId] = useState<string>('battery');
   const [specTabId, setSpecTabId] = useState<string>('powertrain');
-  const [annualKm, setAnnualKm] = useState<number>(8000);
 
   const selectedTrim = ATV_TRIMS.find((t) => t.id === selectedTrimId) ?? ATV_TRIMS[0];
   const activeHotspot = ANATOMY_HOTSPOTS.find((h) => h.id === activeHotspotId) ?? ANATOMY_HOTSPOTS[0];
   const activeSpecCat = SPEC_CATEGORIES.find((c) => c.id === specTabId) ?? SPEC_CATEGORIES[0];
 
-  // Cost comparison math (indicative Indian market assumptions)
-  const evCostPerKm = 0.55; // ₹8/kWh grid electricity
-  const petrolCostPerKm = 4.2; // 400cc petrol ATV @ ~25 km/L, ₹105/L
-  const evAnnualFuel = Math.round(annualKm * evCostPerKm);
-  const petrolAnnualFuel = Math.round(annualKm * petrolCostPerKm);
-  const evMaintenance = Math.round(annualKm * 0.45);
-  const petrolMaintenance = Math.round(annualKm * 1.45);
-  const annualSavings = petrolAnnualFuel + petrolMaintenance - (evAnnualFuel + evMaintenance);
-  const co2SavedKg = Math.round(annualKm * 0.145);
-
-  const formatINR = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 
   return (
     <section id="showcase" className="bg-[#F4F5F7] text-[#0A0D12] bg-tech-grid-light">
@@ -309,7 +296,7 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
         {/* Tabbed Technical Specifications + Cost Savings Estimator */}
         <div className="mt-20 grid lg:grid-cols-12 gap-8 items-start">
           {/* Technical Matrix */}
-          <div className="lg:col-span-8 bg-white rounded-3xl border border-zinc-200/90 overflow-hidden shadow-sm">
+          <div className="lg:col-span-12 bg-white rounded-3xl border border-zinc-200/90 overflow-hidden shadow-sm">
             <div className="p-6 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200">
               <div>
                 <h3 className="font-display font-bold text-xl sm:text-2xl text-[#0A0D12]">
@@ -357,89 +344,6 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
                 </tbody>
               </table>
             </div>
-          </div>
-
-          {/* Interactive Running Cost Calculator */}
-          <div className="lg:col-span-4 rounded-3xl bg-[#0A0D12] text-white p-6 sm:p-7">
-            <div className="flex items-center gap-2 text-[#C8FF2E]">
-              <Calculator className="w-4 h-4" />
-              <span className="font-mono-spec text-[11px] uppercase tracking-[0.18em]">
-                Electric vs Petrol ROI
-              </span>
-            </div>
-            <h3 className="mt-2 font-display font-bold text-xl">
-              Annual Operating Savings
-            </h3>
-            <p className="mt-1.5 text-xs text-zinc-400">
-              Slide your expected annual usage to estimate savings vs a 400cc petrol ATV.
-            </p>
-
-            <div className="mt-6">
-              <div className="flex justify-between items-baseline mb-2">
-                <span className="text-xs text-zinc-400">Annual Distance</span>
-                <span className="font-mono-spec font-semibold text-base text-[#C8FF2E]">
-                  {annualKm.toLocaleString('en-IN')} km / yr
-                </span>
-              </div>
-              <input
-                type="range"
-                min={2000}
-                max={25000}
-                step={500}
-                value={annualKm}
-                onChange={(e) => setAnnualKm(Number(e.target.value))}
-                className="w-full accent-[#C8FF2E] cursor-pointer"
-                aria-label="Annual distance in kilometers"
-              />
-              <div className="flex justify-between text-[10px] font-mono-spec text-zinc-500 mt-1">
-                <span>2,000 km</span>
-                <span>25,000 km</span>
-              </div>
-            </div>
-
-            <div className="mt-6 p-4 rounded-2xl bg-white/5 border border-white/10">
-              <div className="font-mono-spec text-[10px] uppercase tracking-wider text-zinc-400">
-                Estimated Yearly Savings
-              </div>
-              <div className="font-condensed font-bold text-4xl sm:text-5xl text-[#C8FF2E] mt-1 leading-none">
-                {formatINR(annualSavings)}
-              </div>
-              <div className="mt-2 text-xs text-zinc-300">
-                ~{co2SavedKg.toLocaleString('en-IN')} kg CO₂ tailpipe emissions avoided per year
-              </div>
-            </div>
-
-            <div className="mt-5 space-y-2.5 text-xs">
-              <div className="flex justify-between text-zinc-300">
-                <span>ESJEC Electric (Power + Care)</span>
-                <span className="font-mono-spec text-white font-semibold">
-                  {formatINR(evAnnualFuel + evMaintenance)}
-                </span>
-              </div>
-              <div className="h-2 rounded-full bg-white/10 overflow-hidden">
-                <div
-                  className="h-full bg-[#C8FF2E] rounded-full transition-all"
-                  style={{
-                    width: `${Math.max(12, Math.round(((evAnnualFuel + evMaintenance) / (petrolAnnualFuel + petrolMaintenance)) * 100))}%`,
-                  }}
-                />
-              </div>
-              <div className="flex justify-between text-zinc-400 pt-1">
-                <span>400cc Petrol (Fuel + Oil + Service)</span>
-                <span className="font-mono-spec text-zinc-300">
-                  {formatINR(petrolAnnualFuel + petrolMaintenance)}
-                </span>
-              </div>
-              <div className="h-2 rounded-full bg-zinc-700" />
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onOpenAI(`What is the pricing & running cost vs petrol for ${annualKm} km per year?`)}
-              className="mt-6 w-full rounded-full border border-white/20 hover:border-[#C8FF2E] text-white py-2.5 text-xs font-semibold transition-colors cursor-pointer"
-            >
-              Get full fleet ROI breakdown in AI Chat
-            </button>
           </div>
         </div>
       </div>
