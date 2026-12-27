@@ -2,7 +2,7 @@
 import * as site from '../../src/data/platformData';
 import { generateAIResponse } from '../../src/data/aiEngine';
 
-const MODELS = [process.env.GEMINI_MODEL, 'gemini-3.8-flash', 'gemini-3.1-flash-lite'].filter(Boolean);
+const MODELS = [process.env.GEMINI_MODEL, 'gemini-3.1-flash-lite', 'gemini-3.8-flash'].filter(Boolean);
 
 const facts = JSON.stringify(site, (key, value) => (/price|image/i.test(key) ? undefined : value));
 const guides = ['maintenance schedule', "won't power on", 'charger not charging', 'brake squeal']
@@ -35,9 +35,11 @@ export default async (req: Request) => {
     .map((m: { sender?: string; text?: string }) => `${m.sender === 'user' ? 'Visitor' : 'Assistant'}: ${String(m.text ?? '').slice(0, 500)}`)
     .join('\n');
 
-  for (const model of MODELS) {
+  for (const [i, model] of MODELS.entries()) {
+    try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
+      signal: AbortSignal.timeout(i === 0 ? 5500 : 3500),
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: RULES }] },
@@ -54,6 +56,9 @@ export default async (req: Request) => {
       .join('')
       .trim();
     if (text) return Response.json({ text });
+    } catch (error) {
+      console.log(model, String(error));
+    }
   }
   return new Response('AI unavailable', { status: 502 });
 };
