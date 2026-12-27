@@ -166,7 +166,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       id,
       sender: 'ai',
       timestamp,
-      text: `The **Beetle 8.0** pairs **4-wheel hydraulic disc brakes** with **proportional regenerative braking** (recovering up to **14%** energy on descents) and double-wishbone gas-charged coilovers with **280 mm front wheel travel**.`,
+      text: `The **Beetle 8.0** uses hydraulic disc brakes, with double-wishbone front and H-arm rear suspension.`,
       card: {
         type: 'checklist',
         title: 'Brake & Suspension Service Check',
@@ -313,7 +313,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       id,
       sender: 'ai',
       timestamp,
-      text: `The Beetle 8.0 uses an **NMC lithium-ion** battery (72V nominal, 84V peak, 80Ah) sealed inside an **IP67 CNC-finned aluminum enclosure**—built to withstand dust storms, river crossings, and Mangaluru monsoons.`,
+      text: `The Beetle 8.0 uses an **NMC lithium-ion** battery (72V nominal, 84V peak, 80Ah) in an **IP67** enclosure.`,
       card: {
         type: 'specs',
         title: 'Battery & Charging Architecture',
@@ -337,14 +337,14 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       id,
       sender: 'ai',
       timestamp,
-      text: `With **no engine oil, spark plugs, air filters, or exhaust**, electric ATV maintenance is roughly **60% simpler** than a combustion buggy. Here is our recommended service cadence:`,
+      text: `Electric ATVs have no engine oil, spark plugs or exhaust. Here is a suggested care checklist:`,
       card: {
         type: 'checklist',
         title: 'Recommended Preventive Care',
         items: [
           { label: 'Daily (5 min)', value: 'Tire pressure (10–14 psi), kill switches, rotor mud check' },
           { label: 'Monthly / 500 km', value: 'Brake pads (>2.5 mm), A-arm bushings, HV conduit clips' },
-          { label: '6 Months / 2,000 km', value: 'GL-4 gearbox lubricant change & wheel alignment' },
+          { label: '6 Months / 2,000 km', value: 'Gearbox and wheel alignment check' },
           { label: 'Annual', value: 'BMS cell-balance calibration & IP67 gasket audit' },
         ],
       },
@@ -381,13 +381,13 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       id,
       sender: 'ai',
       timestamp,
-      text: `All three trims share our **FEA-validated AISI 4130 Chromoly roll cage**, **IP67 battery enclosure**, and **CAN-Bus digital cockpit**. Here is a quick side-by-side snapshot:`,
+      text: `Here is a quick snapshot. STAG and RHYNO figures are still proposed or to be confirmed.`,
       card: {
         type: 'specs',
         title: 'Lineup Quick Comparison',
         items: [
           { label: 'Beetle 8.0', value: '70 Nm · 870 Nm at wheel · 60 km · 5.8 kWh' },
-          { label: 'Roll Cage Safety', value: 'AISI 4130 Steel · >2.1 FoS' },
+          { label: 'Protection', value: 'Roll cage and harnesses (Beetle 8.0)' },
           { label: 'Dashboard Telemetry', value: 'Live SoC, Battery Temp, RPM & Fault Codes' },
         ],
       },

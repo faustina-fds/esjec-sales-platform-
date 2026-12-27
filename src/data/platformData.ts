@@ -295,7 +295,7 @@ export const ANATOMY_HOTSPOTS: AnatomyHotspot[] = [
     x: 77.5,
     y: 53,
     summary:
-      'NMC lithium-ion cells housed inside a CNC-finned aluminum enclosure with active BMS cell balancing, thermal cutoff, and rapid swap mounts.',
+      'NMC lithium-ion battery in an IP67 enclosure.',
     specs: [
       { label: 'Nominal Voltage', value: '72 V' },
       { label: 'Peak Voltage', value: '84 V' },
@@ -390,8 +390,7 @@ export const APPLICATIONS: ApplicationCase[] = [
     ],
     benefits: [
       'Instant torque modulation gives precise traction control on loose gravel and boulders.',
-      'Zero intake stalling during deep water crossings thanks to IP67 HV sealing.',
-      'Balanced mid-rear weight bias improves airborne stability and corner exit speed.',
+      'IP67 battery enclosure for protection against dust and water.',
     ],
     recommendedTrim: 'track',
     aiPrompt: 'How does Beetle 8.0 perform in off-road racing and endurance events?',
