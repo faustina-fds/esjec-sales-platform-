@@ -1,3 +1,4 @@
+import { sendToTeam, type SendStatus } from '../data/sendToTeam';
 import { useEffect, useState } from 'react';
 import {
   ChevronDown,
@@ -58,6 +59,7 @@ export function SupportSection({ onOpenAI, prefill }: SupportSectionProps) {
   const [subject, setSubject] = useState('');
   const [description, setDescription] = useState('');
   const [lastTicketId, setLastTicketId] = useState<string | null>(null);
+  const [sendStatus, setSendStatus] = useState<SendStatus>('idle');
 
   useEffect(() => {
     if (prefill) {
@@ -109,6 +111,16 @@ export function SupportSection({ onOpenAI, prefill }: SupportSectionProps) {
     };
 
     setTickets((prev) => [newTicket, ...prev]);
+    setSendStatus('sending');
+    sendToTeam(`Service request ${newTicket.id}: ${newTicket.subject}`, {
+      name: newTicket.customerName,
+      email: newTicket.email,
+      phone: newTicket.phone,
+      vehicle: newTicket.vehicleModel,
+      support_team: newTicket.supportTeam,
+      priority: newTicket.priority,
+      message: newTicket.description,
+    }).then((ok) => setSendStatus(ok ? 'sent' : 'failed'));
     setLastTicketId(ticketId);
     setCustomerName('');
     setEmail('');
@@ -317,7 +329,9 @@ export function SupportSection({ onOpenAI, prefill }: SupportSectionProps) {
                       <span className="font-mono-spec text-[#C8FF2E]">{lastTicketId}</span>
                     </div>
                     <p className="text-xs text-zinc-300 mt-0.5">
-                      Logged locally in your request tracker below and routed to your selected ESJEC Racing support team.
+                      {sendStatus === 'sending' && 'Sending your request to the team...'}
+                      {sendStatus === 'sent' && 'Your request was emailed to the ESJEC Racing team.'}
+                      {sendStatus === 'failed' && `We could not send this to the team. Please email ${'team.esjecracing@sjec.ac.in'} directly.`}
                     </p>
                   </div>
                 </div>

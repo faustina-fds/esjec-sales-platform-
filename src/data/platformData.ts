@@ -41,7 +41,7 @@ export interface SpecCategory {
 }
 
 export interface ApplicationCase {
-  id: 'offroad' | 'recreation' | 'agriculture';
+  id: 'offroad' | 'recreation' | 'agriculture' | 'farm';
   label: string;
   headline: string;
   description: string;
@@ -128,7 +128,7 @@ export const BRAND_INFO = {
   club: 'SAEINDIA SJEC Collegiate Club',
   founded: 'March 2019',
   address: 'St. Joseph Engineering College, Vamanjoor, Mangaluru – 575028, Karnataka, India',
-  email: 'teamesjecracing@sjec.ac.in',
+  email: 'team.esjecracing@sjec.ac.in',
   phone: '+91 824 286 8100',
   hours: 'Mon – Sat · 09:00 – 17:30 IST (AI Assistant 24/7)',
   instagram: '@team_esjec_racing',
@@ -421,6 +421,27 @@ export const APPLICATIONS: ApplicationCase[] = [
     ],
     recommendedTrim: 'recreation',
     aiPrompt: 'Is the STAG suitable for adventure parks and resorts?',
+  },
+  {
+    id: 'farm',
+    label: 'Agriculture',
+    headline: 'Quiet electric mobility for farms and plantations.',
+    description:
+      'Beetle 8.0 is proposed for agricultural and plantation operators who need to move across rough and uneven land.',
+    image: '/images/app-agriculture.jpg',
+    imageAlt: 'Electric off-road vehicle on a plantation track',
+    metrics: [
+      { label: 'Ground Clearance', value: '16 in' },
+      { label: 'Range (proposed)', value: '60 km' },
+      { label: 'Torque at Wheel', value: '870 Nm' },
+    ],
+    benefits: [
+      'High ground clearance for uneven fields.',
+      'Zero tailpipe emissions around crops and workers.',
+      'Quieter than petrol vehicles.',
+    ],
+    recommendedTrim: 'track',
+    aiPrompt: 'Which ATV suits farm and plantation work?',
   },
   {
     id: 'agriculture',

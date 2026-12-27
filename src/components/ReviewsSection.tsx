@@ -1,3 +1,4 @@
+import { sendToTeam, type SendStatus } from '../data/sendToTeam';
 import { useEffect, useMemo, useState } from 'react';
 import { Star, MessageSquarePlus, CheckCircle2 } from 'lucide-react';
 import {
@@ -52,6 +53,7 @@ export function ReviewsSection() {
   const [location, setLocation] = useState('');
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState('');
+  const [sendStatus, setSendStatus] = useState<SendStatus>('idle');
   const [rating, setRating] = useState(5);
   const [category, setCategory] = useState<CustomerReview['category']>('Performance');
   const [useCase, setUseCase] = useState<CustomerReview['useCase']>('Off-Road');
@@ -100,6 +102,16 @@ export function ReviewsSection() {
     };
 
     setReviews((prev) => [newRev, ...prev]);
+    setSendStatus('sending');
+    sendToTeam(`Website feedback: ${newRev.title}`, {
+      name: newRev.author,
+      email: email.trim(),
+      city: newRev.location,
+      rating: `${newRev.rating} / 5`,
+      topic: newRev.category,
+      use_case: newRev.useCase,
+      message: newRev.comment,
+    }).then((ok) => setSendStatus(ok ? 'sent' : 'failed'));
     setAuthor('');
     setLocation('');
     setEmail('');
@@ -107,7 +119,7 @@ export function ReviewsSection() {
     setTitle('');
     setComment('');
     setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 5000);
+    setTimeout(() => setSubmitted(false), 15000);
   };
 
   return (
@@ -236,13 +248,15 @@ export function ReviewsSection() {
               <h3 className="font-display font-bold text-xl">Share Feedback or Review</h3>
             </div>
             <p className="mt-1.5 text-xs text-[#525B68]">
-              Your submission immediately appears in the feed (saved locally in your browser).
+              Your submission immediately appears in the feed and is emailed to our team through FormSubmit.
             </p>
 
             {submitted && (
               <div className="mt-4 rounded-xl bg-[#ECFCCB] border border-[#BEF264] px-4 py-3 flex items-center gap-2.5 text-xs font-medium text-[#1A2E05]">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
-                Thank you! Your feedback has been published and routed to product insights.
+                {sendStatus === 'sending' && 'Sending your feedback to the team...'}
+                {sendStatus === 'sent' && 'Thank you! Your feedback was sent to the team.'}
+                {sendStatus === 'failed' && `We could not send this to the team. Please email ${'team.esjecracing@sjec.ac.in'} directly.`}
               </div>
             )}
 

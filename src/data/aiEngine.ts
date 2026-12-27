@@ -22,7 +22,7 @@ export interface ChatMessage {
 
 export const QUICK_PROMPTS = [
   'Compare all 3 electric ATV trims',
-  'What is the pricing & running cost vs petrol?',
+  'What is the price?',
   'Vehicle won’t power on — troubleshoot',
   'Which ATV suits rescue work?',
   'Show battery life & charging schedule',
@@ -44,7 +44,7 @@ export function createWelcomeMessage(): ChatMessage {
     text: `Welcome to **ESJEC Racing AI**! I'm your 24/7 assistant for the **Beetle 8.0 Electric ATV** lineup.\n\nAsk me anything about **specifications, pricing, real-world applications, maintenance, troubleshooting**, or **Team eSJEC Racing's** heritage—or pick a quick prompt below.`,
     followUps: [
       'Compare all 3 electric ATV trims',
-      'What is the pricing & running cost vs petrol?',
+      'What is the price?',
       'Vehicle won’t power on — troubleshoot',
     ],
   };
@@ -71,16 +71,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       id,
       sender: 'ai',
       timestamp,
-      text: `Pricing is available on request. Here are indicative running-cost estimates compared to a 400cc petrol ATV.`,
-      card: {
-        type: 'pricing',
-        title: 'Running Cost Comparison',
-        items: [
-          { label: 'Electricity Cost (₹8/kWh)', value: '~₹0.55 / km' },
-          { label: 'Comparable Petrol ATV', value: '~₹4.20 / km' },
-          { label: 'Fleet Annual Savings (8,000 km)', value: '~₹29,000+ / unit' },
-        ],
-      },
+      text: `Pricing is available on request. Send a quote request and the team will get back to you.`,
       followUps: [
         'Compare all 3 electric ATV trims',
         'Book a demo or sales quote',
@@ -89,7 +80,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       escalateSuggested: {
         team: 'Sales, Fleet & Demo Inquiry',
         subject: 'Pricing quote & demo request',
-        description: `Customer asked about pricing/ROI: "${rawInput}"`,
+        description: `Customer asked about pricing: "${rawInput}"`,
       },
     };
   }
@@ -198,7 +189,32 @@ export function generateAIResponse(rawInput: string): ChatMessage {
     };
   }
 
-  // 5. Agriculture / estate / plantation
+  // Farm / plantation
+  if (['agri', 'farm', 'estate', 'coffee', 'arecanut', 'plantation'].some((word) => q.includes(word))) {
+    return {
+      id,
+      sender: 'ai',
+      timestamp,
+      text: `The **Beetle 8.0** is proposed for agricultural and plantation use, to move across rough and uneven land with zero tailpipe emissions.`,
+      card: {
+        type: 'specs',
+        title: 'Beetle 8.0 (Proposed)',
+        items: [
+          { label: 'Ground Clearance', value: '16 in (406 mm)' },
+          { label: 'Range', value: '60 km' },
+          { label: 'Torque at Wheel', value: '870 Nm' },
+        ],
+      },
+      followUps: ['What is the price?', 'What is the full maintenance schedule?'],
+      escalateSuggested: {
+        team: 'Sales, Fleet & Demo Inquiry',
+        subject: 'Farm / plantation enquiry: Beetle 8.0',
+        description: `Customer asked about farm use: "${rawInput}"`,
+      },
+    };
+  }
+
+  // 5. Rescue / heavy duty
   if (
     q.includes('rhyno') ||
     q.includes('rescue') ||
@@ -229,7 +245,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
         ],
       },
       followUps: [
-        'What is the pricing & running cost vs petrol?',
+        'What is the price?',
         'Is it safe in heavy monsoon rain?',
         'Book a demo or sales quote',
       ],
@@ -269,7 +285,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
         ],
       },
       followUps: [
-        'What is the pricing & running cost vs petrol?',
+        'What is the price?',
         'Compare all 3 electric ATV trims',
       ],
       escalateSuggested: {
@@ -310,7 +326,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       },
       followUps: [
         'What is the full maintenance schedule?',
-        'What is the pricing & running cost vs petrol?',
+        'What is the price?',
       ],
     };
   }
@@ -377,7 +393,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       },
       followUps: [
         'Which ATV suits rescue work?',
-        'What is the pricing & running cost vs petrol?',
+        'What is the price?',
         'Tell me about ESJEC Racing achievements',
       ],
     };
@@ -454,10 +470,10 @@ export function generateAIResponse(rawInput: string): ChatMessage {
     id,
     sender: 'ai',
     timestamp,
-    text: `Great question! I'm trained on **ESJEC Racing's** Beetle electric ATV lineup, specifications, INR pricing, maintenance schedules, troubleshooting diagnostics, and team achievements.\n\nTry asking about a specific topic below, or escalate directly to our engineering team for custom inquiries.`,
+    text: `Great question! I'm trained on **ESJEC Racing's** Beetle electric ATV lineup, specifications, pricing enquiries, maintenance schedules, troubleshooting diagnostics, and team achievements.\n\nTry asking about a specific topic below, or escalate directly to our engineering team for custom inquiries.`,
     followUps: [
       'Compare all 3 electric ATV trims',
-      'What is the pricing & running cost vs petrol?',
+      'What is the price?',
       'Vehicle won’t power on — troubleshoot',
       'Which ATV suits rescue work?',
     ],
