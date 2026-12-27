@@ -7,8 +7,9 @@ import {
   MapPin,
   Clock,
   Instagram,
-  Youtube,
-  Linkedin,
+  Globe,
+  
+  
   ArrowUpRight,
   X,
   CheckCircle2,
@@ -241,9 +242,8 @@ export function BrandSection() {
 
             <div className="mt-7 pt-6 border-t border-white/10 flex flex-wrap items-center gap-3">
               {[
-                { icon: Instagram, label: BRAND_INFO.instagram, href: 'https://www.instagram.com/' },
-                { icon: Youtube, label: 'YouTube', href: 'https://www.youtube.com/' },
-                { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+                { icon: Instagram, label: BRAND_INFO.instagram, href: 'https://www.instagram.com/team_esjec_racing' },
+                { icon: Globe, label: 'Team Website', href: 'https://esjecracing.netlify.app/' },
               ].map(({ icon: Icon, label, href }) => (
                 <a
                   key={label}
