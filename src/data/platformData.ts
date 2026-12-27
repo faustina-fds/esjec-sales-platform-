@@ -298,13 +298,15 @@ export const ANATOMY_HOTSPOTS: AnatomyHotspot[] = [
     x: 77.5,
     y: 53,
     summary:
-      'Thermally safe lithium iron phosphate chemistry housed inside a CNC-finned aluminum enclosure with active BMS cell balancing, thermal cutoff, and rapid swap mounts.',
+      'NMC lithium-ion cells housed inside a CNC-finned aluminum enclosure with active BMS cell balancing, thermal cutoff, and rapid swap mounts.',
     specs: [
-      { label: 'Capacity', value: '5.8 kWh (Beetle 8.0)' },
-      { label: 'Cycle Life', value: '2,500+ cycles' },
+      { label: 'Nominal Voltage', value: '72 V' },
+      { label: 'Peak Voltage', value: '84 V' },
+      { label: 'Capacity', value: '80 Ah' },
+      { label: 'Chemistry', value: 'NMC Li-ion' },
       { label: 'Ingress Rating', value: 'IP67 Sealed' },
     ],
-    aiPrompt: 'What is the battery lifespan, range, and charging cost of the LiFePO4 pack?',
+    aiPrompt: 'What is the battery lifespan, range, and charging cost of the NMC Li-ion pack?',
   },
   {
     id: 'motor',
@@ -343,11 +345,10 @@ export const SPEC_CATEGORIES: SpecCategory[] = [
     id: 'battery',
     label: 'Battery & Charging',
     rows: [
-      { param: 'Cell Chemistry', track: 'LiFePO4 (LFP)', recreation: 'TBC', agri: 'TBC' },
-      { param: 'System Voltage / Energy', track: '72V · 5.8 kWh', recreation: 'TBC', agri: 'TBC' },
+      { param: 'Cell Chemistry', track: 'NMC Li-ion', recreation: 'TBC', agri: 'TBC' },
+      { param: 'System Voltage / Energy', track: '72V nominal (84V peak) · 80Ah', recreation: 'TBC', agri: 'TBC' },
       { param: 'Real-World Range', track: 'Up to 60 km', recreation: 'TBC', agri: 'TBC' },
       { param: 'Charging Time (15A AC)', track: '3.5 hrs', recreation: 'TBC', agri: 'TBC' },
-      { param: 'Expected Cycle Life', track: '2,500+ cycles (80% SoH)', recreation: 'TBC', agri: 'TBC' },
       { param: 'Enclosure Rating', track: 'IP67 Dust & Immersion', recreation: 'TBC', agri: 'TBC' },
     ],
   },
@@ -510,7 +511,7 @@ export const TROUBLESHOOT_ITEMS: TroubleshootItem[] = [
     subsystem: 'Battery & Thermal BMS',
     severity: 'Medium',
     steps: [
-      'Check the live battery temperature readout on the CAN dash; BMS derates output above 55°C to protect LiFePO4 cells.',
+      'Check the live battery temperature readout on the CAN dash; BMS derates output above 55°C to protect the NMC Li-ion cells.',
       'Pause in shade for 15 minutes and clear any mud blocking the rear aluminum pack cooling fins.',
       'Inspect tire pressures—under-inflated knobby tires on soft soil can cut range by 15–20%.',
       'Run a full 100% balance charge after returning to let the BMS equalize individual cell voltages.',
@@ -649,7 +650,7 @@ export const DEV_UPDATES: DevUpdate[] = [
     image: '/images/studio-anatomy.jpg',
     readTime: '2 min read',
     body: [
-      'Every rider and fleet manager deserves immediate answers—whether checking kill-switch interlocks on a trail at dawn or comparing LiFePO4 battery ROI before placing an order.',
+      'Every rider and fleet manager deserves immediate answers—whether checking kill-switch interlocks on a trail at dawn or comparing battery costs before placing an order.',
       'Our AI-Powered Digital Customer Experience Platform unifies live specifications, interactive engineering anatomy, feedback loops, and smart service triage in a single responsive interface.',
     ],
   },

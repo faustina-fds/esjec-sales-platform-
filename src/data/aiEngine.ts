@@ -286,6 +286,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
     q.includes('range') ||
     q.includes('charge') ||
     q.includes('lifepo4') ||
+    q.includes('nmc') ||
     q.includes('lfp') ||
     q.includes('rain') ||
     q.includes('water') ||
@@ -296,15 +297,14 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       id,
       sender: 'ai',
       timestamp,
-      text: `Every ESJEC Racing electric ATV uses thermally safe **LiFePO4 (LFP)** chemistry sealed inside an **IP67 CNC-finned aluminum enclosure**—built to withstand dust storms, river crossings, and Mangaluru monsoons.`,
+      text: `The Beetle 8.0 uses an **NMC lithium-ion** battery (72V nominal, 84V peak, 80Ah) sealed inside an **IP67 CNC-finned aluminum enclosure**—built to withstand dust storms, river crossings, and Mangaluru monsoons.`,
       card: {
         type: 'specs',
         title: 'Battery & Charging Architecture',
         items: [
-          { label: 'Chemistry', value: 'LiFePO4 (zero thermal runaway profile)' },
+          { label: 'Chemistry', value: 'NMC Li-ion · 72V nominal, 84V peak, 80Ah' },
           { label: 'Pack Capacities', value: '5.8 kWh (72V, Beetle 8.0); STAG and RHYNO to be confirmed' },
-          { label: 'Charge Time', value: '2.5 – 3.5 hrs (15A AC)' },
-          { label: 'Cycle Life', value: '2,500 – 3,000+ cycles (80% SoH)' },
+          { label: 'Charge Time', value: '3.5 hrs (Beetle 8.0)' },
           { label: 'Water Sealing', value: 'IP67 Dust & Immersion rated' },
         ],
       },
@@ -365,7 +365,7 @@ export function generateAIResponse(rawInput: string): ChatMessage {
       id,
       sender: 'ai',
       timestamp,
-      text: `All three trims share our **FEA-validated AISI 4130 Chromoly roll cage**, **IP67 LiFePO4 battery architecture**, and **CAN-Bus digital cockpit**. Here is a quick side-by-side snapshot:`,
+      text: `All three trims share our **FEA-validated AISI 4130 Chromoly roll cage**, **IP67 battery enclosure**, and **CAN-Bus digital cockpit**. Here is a quick side-by-side snapshot:`,
       card: {
         type: 'specs',
         title: 'Lineup Quick Comparison',

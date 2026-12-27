@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Star, MessageSquarePlus, CheckCircle2, TrendingUp } from 'lucide-react';
+import { Star, MessageSquarePlus, CheckCircle2 } from 'lucide-react';
 import {
   INITIAL_REVIEWS,
-  IMPROVEMENT_PRIORITIES,
   type CustomerReview,
 } from '../data/platformData';
 
@@ -49,18 +48,6 @@ export function ReviewsSection() {
       return { stars: s, count: c, pct: count ? Math.round((c / count) * 100) : 0 };
     });
     return { count, avg, dist };
-  }, [reviews]);
-
-  const dynamicPriorities = useMemo(() => {
-    const allText = reviews.map((r) => `${r.title} ${r.comment}`.toLowerCase()).join(' ');
-    return IMPROVEMENT_PRIORITIES.map((p) => {
-      const mentions = allText.split(p.keyword).length - 1;
-      return {
-        label: p.label,
-        score: Math.min(98, p.baseScore + mentions * 6),
-        mentions,
-      };
-    });
   }, [reviews]);
 
 
@@ -114,7 +101,7 @@ export function ReviewsSection() {
         <div className="mt-10 grid lg:grid-cols-12 gap-6">
           {/* Aggregate Rating */}
           {reviews.length > 0 && (
-          <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-zinc-200/90 shadow-xs">
+          <div className="lg:col-span-12 bg-white rounded-3xl p-6 sm:p-8 border border-zinc-200/90 shadow-xs">
             <div className="flex items-end gap-4">
               <div className="font-condensed font-bold text-6xl leading-none text-[#0A0D12]">
                 {stats.avg.toFixed(1)}
@@ -154,39 +141,6 @@ export function ReviewsSection() {
             </div>
           </div>
           )}
-
-          {/* Voice of the Customer Engineering Insights */}
-          <div className={`${reviews.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'} bg-[#0A0D12] text-white rounded-3xl p-6 sm:p-8`}>
-            <div className="flex items-center gap-2 text-[#C8FF2E]">
-              <TrendingUp className="w-4 h-4" />
-              <span className="font-mono-spec text-[11px] uppercase tracking-[0.18em]">
-                Product Improvement Priorities
-              </span>
-            </div>
-            <h3 className="mt-2 font-display font-bold text-xl sm:text-2xl">
-              Live customer demand signals for Beetle 8.0
-            </h3>
-            <p className="mt-1.5 text-xs sm:text-sm text-zinc-400">
-              Automatically weighted from submitted feedback & reviews to guide R&D sprints.
-            </p>
-
-            <div className="mt-6 space-y-4">
-              {dynamicPriorities.map((item) => (
-                <div key={item.label}>
-                  <div className="flex items-center justify-between text-xs sm:text-sm mb-1.5">
-                    <span className="text-zinc-200 font-medium">{item.label}</span>
-                    <span className="font-mono-spec text-[#C8FF2E]">{item.score}% signal</span>
-                  </div>
-                  <div className="h-2 rounded-full bg-white/10 overflow-hidden">
-                    <div
-                      className="h-full bg-[#C8FF2E] rounded-full transition-all duration-500"
-                      style={{ width: `${item.score}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
 
         {/* Reviews Grid + Feedback Form */}
@@ -251,7 +205,7 @@ export function ReviewsSection() {
               <h3 className="font-display font-bold text-xl">Share Feedback or Review</h3>
             </div>
             <p className="mt-1.5 text-xs text-[#525B68]">
-              Your submission immediately appears in the feed and updates our R&D priority signals (saved locally in your browser).
+              Your submission immediately appears in the feed (saved locally in your browser).
             </p>
 
             {submitted && (
