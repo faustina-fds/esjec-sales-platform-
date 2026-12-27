@@ -342,9 +342,7 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
                 <thead>
                   <tr className="bg-[#F4F5F7] text-[11px] font-mono-spec uppercase tracking-wider text-[#525B68]">
                     <th className="py-3.5 px-6 font-semibold">Parameter</th>
-                    <th className="py-3.5 px-4 font-semibold">Track</th>
-                    <th className="py-3.5 px-4 font-semibold">STAG</th>
-                    <th className="py-3.5 px-4 font-semibold">RHYNO</th>
+                    <th className="py-3.5 px-4 font-semibold">Beetle 8.0</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-zinc-200/80 text-sm">
@@ -353,12 +351,6 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
                       <td className="py-3.5 px-6 font-medium text-[#0A0D12]">{row.param}</td>
                       <td className={`py-3.5 px-4 font-mono-spec text-xs sm:text-[13px] ${selectedTrimId === 'track' ? 'font-bold text-[#0A0D12] bg-[#C8FF2E]/20' : 'text-[#525B68]'}`}>
                         {row.track}
-                      </td>
-                      <td className={`py-3.5 px-4 font-mono-spec text-xs sm:text-[13px] ${selectedTrimId === 'recreation' ? 'font-bold text-[#0A0D12] bg-[#C8FF2E]/20' : 'text-[#525B68]'}`}>
-                        {row.recreation}
-                      </td>
-                      <td className={`py-3.5 px-4 font-mono-spec text-xs sm:text-[13px] ${selectedTrimId === 'agri' ? 'font-bold text-[#0A0D12] bg-[#C8FF2E]/20' : 'text-[#525B68]'}`}>
-                        {row.agri}
                       </td>
                     </tr>
                   ))}
