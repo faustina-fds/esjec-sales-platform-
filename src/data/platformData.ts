@@ -41,7 +41,7 @@ export interface SpecCategory {
 }
 
 export interface ApplicationCase {
-  id: 'offroad' | 'recreation' | 'agriculture' | 'farm';
+  id: 'offroad' | 'recreation' | 'agriculture';
   label: string;
   headline: string;
   description: string;
@@ -421,27 +421,6 @@ export const APPLICATIONS: ApplicationCase[] = [
     ],
     recommendedTrim: 'recreation',
     aiPrompt: 'Is the STAG suitable for adventure parks and resorts?',
-  },
-  {
-    id: 'farm',
-    label: 'Agriculture',
-    headline: 'Quiet electric mobility for farms and plantations.',
-    description:
-      'Beetle 8.0 is proposed for agricultural and plantation operators who need to move across rough and uneven land.',
-    image: '/images/app-agriculture.jpg',
-    imageAlt: 'Electric off-road vehicle on a plantation track',
-    metrics: [
-      { label: 'Ground Clearance', value: '16 in' },
-      { label: 'Range (proposed)', value: '60 km' },
-      { label: 'Torque at Wheel', value: '870 Nm' },
-    ],
-    benefits: [
-      'High ground clearance for uneven fields.',
-      'Zero tailpipe emissions around crops and workers.',
-      'Quieter than petrol vehicles.',
-    ],
-    recommendedTrim: 'track',
-    aiPrompt: 'Which ATV suits farm and plantation work?',
   },
   {
     id: 'agriculture',
