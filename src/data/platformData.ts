@@ -245,7 +245,7 @@ export const ANATOMY_HOTSPOTS: AnatomyHotspot[] = [
   {
     id: 'brakes',
     index: 2,
-    title: 'Hydraulic Disc & Regen Brakes',
+    title: 'Hydraulic Disc Brake',
     subsystem: 'Safety & Deceleration',
     x: 17,
     y: 72,
@@ -277,7 +277,7 @@ export const ANATOMY_HOTSPOTS: AnatomyHotspot[] = [
   {
     id: 'telemetry',
     index: 4,
-    title: 'Smart CAN-Bus Cockpit',
+    title: 'CAN Bus',
     subsystem: 'Driver Interface & AI Link',
     x: 42.5,
     y: 43,
@@ -293,7 +293,7 @@ export const ANATOMY_HOTSPOTS: AnatomyHotspot[] = [
   {
     id: 'battery',
     index: 5,
-    title: 'IP67 LiFePO4 Battery Pack',
+    title: 'Battery in IP67 Enclosure',
     subsystem: 'High-Voltage Energy Storage',
     x: 77.5,
     y: 53,
@@ -309,7 +309,7 @@ export const ANATOMY_HOTSPOTS: AnatomyHotspot[] = [
   {
     id: 'motor',
     index: 6,
-    title: 'Mid-Drive PMSM Powertrain',
+    title: 'Drivetrain',
     subsystem: 'Propulsion & HV Bus',
     x: 68.5,
     y: 67,

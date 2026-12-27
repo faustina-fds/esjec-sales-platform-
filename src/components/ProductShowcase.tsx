@@ -241,7 +241,7 @@ export function ProductShowcase({ onOpenAI, onRequestQuote }: ProductShowcasePro
                           : 'text-zinc-400 hover:text-white bg-white/5'
                       }`}
                     >
-                      {spot.index}. {spot.title.split(' ').slice(0, 2).join(' ')}
+                      {spot.index}. {['brakes', 'telemetry', 'battery', 'motor'].includes(spot.id) ? spot.title : spot.title.split(' ').slice(0, 2).join(' ')}
                     </button>
                   );
                 })}
